@@ -25,6 +25,8 @@ async function getData(city) {
 
 let days = ["일","월","화","수","목","금","토"];
 
+let chart = null;
+
 let cities = [
     { name : "서울", lat:37.5, lon: 126.9},
     { name : "부산", lat:35.1, lon: 129.0},
@@ -84,20 +86,27 @@ function showHourly(hourly) {
         labels.push(hourly.time[i].slice(11,13) + "시");
     }
 
-    new Chart(document.getElementById("hourly-chart"), {
-        type : "line",
-        data : {
+    if(chart === null) {
+        chart = new Chart(document.getElementById("hourly-chart"), {
+            type : "line",
+            data : {
             labels : labels,
             datasets : [
-                {
-                    label : "기온 (°C)",
-                    data : temps,
-                    borderColor : "#2563eb",
-                    tension : 0.35
-                }
-            ]
-        }
-    });
+                    {
+                        label : "기온 (°C)",
+                        data : temps,
+                        borderColor : "#2563eb",
+                        tension : 0.35
+                    }
+                ]
+            }
+        });
+    } else {
+        chart.data.labels = labels;
+        chart.data.datasets[0].data = temps;
+        chart.update();
+    }
+    
 }
 $(document).ready(function () {
     for (let i = 0; i < cities.length; i++) {
