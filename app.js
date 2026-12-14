@@ -1,9 +1,9 @@
-async function getData() {
+async function getData(city) {
     try {
         const response = await axios.get('https://api.open-meteo.com/v1/forecast', {
             params: {
-                latitude: 37.57,
-                longitude: 126.98,
+                latitude: city.lat,
+                longitude: city.lon,
                 current: 'temperature_2m,weather_code',
                 hourly: 'temperature_2m',
                 daily: 'weather_code,temperature_2m_max,temperature_2m_min',
@@ -12,6 +12,7 @@ async function getData() {
             }
         });
         console.log("성공!");
+        $("#current-city").text(city.name);
         showCurrent(response.data);
         showHourly(response.data.hourly)
         showForecast(response.data.daily)
@@ -23,6 +24,15 @@ async function getData() {
 }
 
 let days = ["일","월","화","수","목","금","토"];
+
+let cities = [
+    { name : "서울", lat:37.5, lon: 126.9},
+    { name : "부산", lat:35.1, lon: 129.0},
+    { name : "대구", lat:35.8, lon: 128.6},
+    { name : "인천", lat:37.4, lon: 126.7},
+    { name : "광주", lat:35.15, lon: 126.8},
+    { name : "제주", lat:33.4, lon: 126.5}
+];
 
 function showForecast(daily) {
     let html ="";
@@ -90,5 +100,17 @@ function showHourly(hourly) {
     });
 }
 $(document).ready(function () {
-    getData();
+    for (let i = 0; i < cities.length; i++) {
+        $("#city-list").append(
+            '<button type="button" class="city-btn" data-index="' + i + '">' + cities[i].name + '</button>'
+        );
+    }
+
+    $("#city-list").on("click",".city-btn", function() {
+        let index = $(this).data("index");
+        let city = cities[index];
+        getData(city);
+    });
+
+    getData(cities[0]);
 })
