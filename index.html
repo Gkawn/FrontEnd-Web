@@ -2,37 +2,41 @@
 <html lang="ko">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Weather Web</title>
+        <link rel="stylesheet" href="style.css">
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </head>
-    <style>
-        #status.error {color : red;}
-    </style>
     <body>
-        <script src="app.js"></script>
-        
+        <div class="container">
         <h1>오늘의 날씨</h1>
 
         <div id ="city-list"></div>
         <p id="status"></p>
+
+        <section class="card">
         <h2><span id="current-city"></span> 현재 날씨</h2>
-
-        
-
         <div>
         <span id="current-desc"></span>
         <span id="current-icon"></span>
+        </div>
         <p>현재 기온 : <span id="current-temp"></span></p>
-        </div>
+        </section>
         
-        <h1>시간별 기온</h1>
-        <div style="max-width : 700px;">
-            <canvas id="hourly-chart"></canvas>
-        </div>
+        <section class="card">
+            <h1>시간별 기온</h1>
+            <div style="max-width : 700px;">
+                <canvas id="hourly-chart"></canvas>
+            </div>
+        </section>
 
-        <h1>일주일 예보</h1>
-        <div id="forecast-list"></div>
+        <section class="card">
+            <h1>일주일 예보</h1>
+            <div id="forecast-list"></div>
+        </section>
+    </div>
+        <script src="app.js"></script>
     </body>
 </html>

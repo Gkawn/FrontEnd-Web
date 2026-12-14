@@ -122,10 +122,14 @@ $(document).ready(function () {
     }
 
     $("#city-list").on("click",".city-btn", function() {
+        $(".city-btn").removeClass("active");
+        $(this).addClass("active");
+
         let index = $(this).data("index");
         let city = cities[index];
         getData(city);
     });
 
+    $(".city-btn").first().addClass("active");
     getData(cities[0]);
 })

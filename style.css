@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 1.8rem;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+}
+
+/* 도시 버튼 */
+#city-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.city-btn {
+    padding: 8px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.city-btn:hover {
+    background: #e2e8f0;
+}
+
+.city-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+/* 상태 안내 */
+#status {
+    min-height: 1.4em;
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+#status.error {
+    color: #dc2626;
+}
+
+/* 카드 */
+.card {
+    margin-bottom: 16px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.card p {
+    margin: 0;
+}
+
+/* 현재 날씨 */
+.current {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+#current-icon {
+    font-size: 3rem;
+}
+
+#current-desc {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#current-temp {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* 차트 */
+.chart-box {
+    max-width: 700px;
+}
+
+/* 7일 예보 */
+#forecast-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.forecast-item {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 8px;
+    border-radius: 10px;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.forecast-item p:first-child {
+    font-weight: bold;
+}
+
+.forecast-item p:nth-child(2) {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.forecast-item p:nth-child(3) {
+    margin: 6px 0;
+    font-size: 1.6rem;
+}
