@@ -1,4 +1,5 @@
 async function getData(city) {
+    showStatus(city.name + " 날씨를 불러오는 중 입니다...", false);
     try {
         const response = await axios.get('https://api.open-meteo.com/v1/forecast', {
             params: {
@@ -17,9 +18,10 @@ async function getData(city) {
         showHourly(response.data.hourly)
         showForecast(response.data.daily)
         console.log("현재 기온:", response.data.current.temperature_2m);
+        showStatus("", false);
     } catch (error) {
         console.error("실패", error.message);
-        alert("데이터를 가져오는 데 실패했습니다. 다시 시도해주세요.");
+        showStatus("날씨 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",true);
     }
 }
 
@@ -107,6 +109,10 @@ function showHourly(hourly) {
         chart.update();
     }
     
+}
+
+function showStatus(message, isError) {
+    $("#status").toggleClass("error", isError).text(message);
 }
 $(document).ready(function () {
     for (let i = 0; i < cities.length; i++) {
