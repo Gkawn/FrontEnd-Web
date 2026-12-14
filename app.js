@@ -12,13 +12,11 @@ async function getData(city) {
                 timezone: 'Asia/Seoul'
             }
         });
-        console.log("성공!");
         $("#current-city").text(city.name);
         showCurrent(response.data);
         showHourly(response.data.hourly)
         showForecast(response.data.daily)
-        console.log("현재 기온:", response.data.current.temperature_2m);
-        showStatus("", false);
+        showStatus(city.name + " 날씨 업데이트 완료", false);
     } catch (error) {
         console.error("실패", error.message);
         showStatus("날씨 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",true);
